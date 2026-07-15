@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Security Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --security-primary: #1a2e40;
+      --security-secondary: #2c4a63;
+      --security-accent: #e63946;
+      --security-light: #f1faee;
+      --security-alert: #ffd166;
+      --security-dark: #0d1b2a;
+    }
+      .btn-outline-danger {
+    border-color: var(--security-accent);
+    color: var(--security-accent);
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-danger:hover {
+    background-color: var(--security-accent);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(230, 57, 70, 0.3);
+  }
+
+  .btn-outline-danger:active {
+    transform: translateY(0);
+  }
+
+  .input-group .form-control {
+    border-right: 1px solid rgba(255,255,255,0.1) !important;
+  }
+
+    body {
+      background: var(--security-primary);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: var(--security-light);
+    }
+
+    .security-container {
+      background: var(--security-secondary);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+      margin-top: 2rem;
+      border-top: 4px solid var(--security-accent);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-weight: 700;
+      color: var(--security-light);
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+      padding-bottom: 10px;
+    }
+
+    h1:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, var(--security-accent), #ff758f);
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: #a8dadc;
+      margin-bottom: 2rem;
+    }
+
+    /* Card Styles */
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      color: var(--security-light);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border-color: var(--security-accent);
+    }
+
+    .card-img-top {
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      border-bottom: 2px solid var(--security-accent);
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--security-light);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 0.5rem;
+    }
+
+    .card-text {
+      color: #cbd5e0;
+      font-size: 0.9rem;
+    }
+
+    .card-text strong {
+      color: var(--security-light);
+      font-weight: 600;
+    }
+
+    /* Table Styles */
+    .table {
+      color: var(--security-light);
+      background-color: var(--security-dark);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .table th {
+      background-color: var(--security-primary);
+      border-bottom: 2px solid var(--security-accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .table td {
+      vertical-align: middle;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: rgba(230, 57, 70, 0.1);
+    }
+
+    /* Form Elements */
+    .form-control, .form-select {
+      background-color: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--security-light);
+    }
+
+    .form-control:focus, .form-select:focus {
+      background-color: rgba(0, 0, 0, 0.5);
+      border-color: var(--security-accent);
+      color: var(--security-light);
+      box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+    }
+
+    /* Button Styles */
+    .btn-security {
+      background-color: var(--security-accent);
+      border: none;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.75rem 2.5rem;
+      box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4);
+      transition: all 0.3s ease;
+      border-radius: 50px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      color: white;
+    }
+
+    .btn-security:hover {
+      background-color: #c1121f;
+      box-shadow: 0 8px 30px rgba(193, 18, 31, 0.6);
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    .btn-outline-primary {
+      border-color: var(--security-accent);
+      color: var(--security-accent);
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--security-accent);
+      color: white;
+    }
+
+    .btn-outline-danger {
+      border-color: #dc3545;
+      color: #dc3545;
+    }
+
+    .btn-outline-danger:hover {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-tabs .nav-link {
+      color: #a8dadc;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 500;
+    }
+
+    .nav-tabs .nav-link.active {
+      background-color: rgba(230, 57, 70, 0.2);
+      color: var(--security-accent);
+      border-bottom: 3px solid var(--security-accent);
+    }
+
+    .nav-tabs .nav-link:hover:not(.active) {
+      border-color: transparent;
+      color: var(--security-light);
+    }
+
+    /* Badges */
+    .security-badge {
+      background-color: var(--security-accent);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Stats Panel */
+    .stats-panel {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--security-accent);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--security-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #a8dadc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .card-img-top {
+        height: 180px;
+      }
+
+      .security-container {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="p-4">
+  <div class="container security-container">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+      <div>
+        <h1><i class="bi bi-shield-lock me-2"></i>SECURITY DASHBOARD</h1>
+
+      </div>
+      <span class="security-badge"><i class="bi bi-shield-check me-1"></i>Restricted Access</span>
+    </div>
+
+    <div class="stats-panel">
+      <div class="row">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <div class="stat-number">{{ unique_users }}</div>
+          <div class="stat-label">Registered Users</div>
+        </div>
+        <div class="col-md-6">
+          <div class="stat-number">{{ total_samples }}</div>
+          <div class="stat-label">Registered User's Images</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Known Faces Management Section -->
+    <div class="mb-5">
+      <h3 class="mb-4"><i class="bi bi-people-fill me-2"></i>Authorized person</h3>
+
+      <!-- Filter Tabs -->
+<ul class="nav nav-tabs mb-4">
+  <li class="nav-item">
+    <a class="nav-link {% if current_type == 'all' %}active{% endif %}"
+       href="{{ url_for('index', type='all', search=search_query) }}">
+       <i class="bi bi-people-fill"></i> All
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if current_type == 'student' %}active{% endif %}"
+       href="{{ url_for('index', type='student', search=search_query) }}">
+       <i class="bi bi-mortarboard"></i> Students
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if current_type == 'teacher' %}active{% endif %}"
+       href="{{ url_for('index', type='teacher', search=search_query) }}">
+       <i class="bi bi-person-video3"></i> Teachers
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if current_type == 'staff' %}active{% endif %}"
+       href="{{ url_for('index', type='staff', search=search_query) }}">
+       <i class="bi bi-briefcase"></i> Staff
+    </a>
+  </li>
+</ul>
+
+<!-- Search Form -->
+<div class="row mb-4">
+  <div class="col-md-6">
+    <form action="{{ url_for('index') }}" method="get">
+      <input type="hidden" name="type" value="{{ current_type }}">
+      <div class="input-group">
+        <input type="text"
+               class="form-control"
+               name="search"
+               placeholder="Search with Name or ID"
+               value="{{ search_query }}">
+        <button class="btn btn-security" type="submit">
+          <i class="bi bi-search"></i> Search
+        </button>
+        {% if search_query %}
+        <a href="{{ url_for('index', type=current_type) }}" class="btn btn-outline-danger">
+          <i class="bi bi-x-lg"></i> Clear
+        </a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+      <!-- Faces Table -->
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+
+            </tr>
+          </thead>
+          <tbody>
+            {% for face in known_faces %}
+            <tr>
+              <td><img src="{{ face.photo_url }}" width="50" class="rounded-circle border border-2" style="border-color: var(--security-accent) !important;"></td>
+              <td>{{ face.name }}</td>
+              <td>{{ face.face_id }}</td>
+              <td>
+                <select class="form-select group-select" data-id="{{ face.id }}">
+                  <option value="staff" {% if face.group=='staff' %}selected{% endif %}>Staff</option>
+                  <option value="vip" {% if face.group=='vip' %}selected{% endif %}>VIP</option>
+                  <option value="blacklist" {% if face.group=='blacklist' %}selected{% endif %}>Blacklist</option>
+                </select>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary edit-btn" data-id="{{ face.id }}">
+                  <i class="bi bi-pencil-square me-1"></i> Edit
+                </button>
+                <button class="btn btn-sm btn-outline-danger delete-btn" data-id="{{ face.id }}">
+                  <i class="bi bi-trash me-1"></i> Delete
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Registered Users Cards -->
+    <h3 class="mb-4"><i class="bi bi-person-lines-fill me-2"></i> Registered Users</h3>
+    <!-- templates/index.html -->
+<div class="row">
+  {% for user in users %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      <img src="{{ url_for('static', filename=user['photo_path']) }}"
+           class="card-img-top"
+           alt="{{ user['name'] }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ user['name'] }}</h5>
+        <p class="card-text"><i class="bi bi-person-badge"></i> ID: {{ user['roll_no'] or 'N/A' }}</p>
+        <p class="card-text"><i class="bi bi-calendar"></i> Age: {{ user['age'] or 'N/A' }}</p>
+        <p class="card-text"><i class="bi bi-info-circle"></i> {{ user['info'] or 'No additional info' }}</p>
+      </div>
+      <div class="card-footer bg-transparent border-top-0">
+        <div class="d-flex justify-content-between">
+
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('logs') }}" class="btn btn-security me-3">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>View Security Alerts
+      </a>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+  </script>
+</body>
+</html>

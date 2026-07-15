@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Security Alert - Unknown Access Logs</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --security-primary: #1a2e40;
+            --security-secondary: #2c4a63;
+            --security-accent: #e63946;
+            --security-light: #f1faee;
+            --security-dark: #0d1b2a;
+        }
+
+        body {
+            background: var(--security-primary);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: var(--security-light);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .security-container {
+            background: var(--security-secondary);
+            border-radius: 10px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            margin: auto;
+            margin-top: 2rem;
+            border-top: 4px solid var(--security-accent);
+        }
+
+        .page-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .page-title:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--security-accent), #ff758f);
+        }
+
+        /* Alerts */
+        .security-alert {
+            background-color: rgba(230, 57, 70, 0.15);
+            border-left: 4px solid var(--security-accent);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            color: var(--security-light);
+        }
+
+        /* Table */
+        .table {
+            color: var(--security-light);
+            background-color: var(--security-dark);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .table th {
+            background-color: var(--security-primary);
+            border-bottom: 2px solid var(--security-accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+        .table-hover tbody tr:hover {
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+        .table img {
+            border-radius: 4px;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+        .table img:hover {
+            transform: scale(1.03);
+            border-color: var(--security-accent);
+        }
+
+        /* Buttons */
+        .btn-security {
+            background-color: var(--security-accent);
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4);
+            transition: all 0.3s ease;
+            border-radius: 50px;
+            color: white;
+        }
+        .btn-security:hover {
+            background-color: #c1121f;
+            box-shadow: 0 8px 30px rgba(193, 18, 31, 0.6);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-outline-danger {
+            border-color: var(--security-accent);
+            color: var(--security-accent);
+        }
+        .btn-outline-danger:hover {
+            background-color: var(--security-accent);
+            color: white;
+        }
+
+        .empty-state {
+            padding: 3rem;
+            text-align: center;
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.3);
+        }
+        .timestamp {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: #a8dadc;
+        }
+        .table-header th {
+    background: linear-gradient(to right, var(--security-accent), #ff758f);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 1rem;
+    border: none;
+    box-shadow: inset 0 -3px 0 rgba(255,255,255,0.15);
+    transition: all 0.3s ease;
+}
+
+.table-header th i {
+    color: rgba(255,255,255,0.9);
+    margin-right: 0.3rem;
+    font-size: 1rem;
+}
+
+.table-header th:hover {
+    background: linear-gradient(to right, #ff758f, var(--security-accent));
+    box-shadow: inset 0 -3px 0 rgba(255,255,255,0.3), 0 4px 10px rgba(230, 57, 70, 0.3);
+    transform: translateY(-1px);
+}
+
+    </style>
+</head>
+<body>
+<div class="container security-container">
+    <div class="security-alert d-flex align-items-center">
+        <i class="bi bi-shield-exclamation fs-4 me-2"></i>
+        <div><strong>Security Notice:</strong> Unknown access detected in system logs.</div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title"><i class="bi bi-shield-lock me-2"></i>Security Access Logs</h2>
+        <div>
+            <a href="{{ url_for('export_unknown_pdf') }}" class="btn btn-outline-danger btn-sm me-2">
+                <i class="bi bi-file-earmark-lock me-1"></i>Export Securely
+            </a>
+            <a href="{{ url_for('index') }}" class="btn btn-security btn-sm">
+                <i class="bi bi-arrow-left-circle me-1"></i>Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-header">
+    <tr>
+        <th><i class="bi bi-person-fill-slash"></i> Unauthorized Access</th>
+        <th><i class="bi bi-clock-history"></i> Detection Time</th>
+        <th><i class="bi bi-activity"></i> Actions</th>
+    </tr>
+</thead>
+
+            <tbody>
+            {% if logs %}
+                {% for log in logs %}
+                <tr>
+                    <td style="width:160px;">
+                        {% if log['image_path'] %}
+                            <img src="{{ url_for('static', filename=log['image_path']) }}"
+                                 alt="Unknown Person"
+                                 class="img-thumbnail"
+                                 style="max-width:150px;">
+                        {% else %}
+                            <span class="text-muted"><i class="bi bi-image-alt"></i> No image captured</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <!-- Replace the timestamp cell with this: -->
+    <div class="d-flex flex-column">
+        <span class="fw-bold">{{ log['date'] }}</span>  <!-- Sunday, August 17, 2025 -->
+        <span class="timestamp">{{ log['time'] }}</span>  <!-- 8:22:34 PM -->
+    </div>
+</td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a href="{{ url_for('static', filename=log['image_path']) }}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-zoom-in"></i> Inspect
+                            </a>
+                            <a href="{{ url_for('delete_unknown', log_id=log['id']) }}" class="btn btn-outline-danger btn-sm" onclick="return confirm('WARNING: This will permanently delete this security record. Continue?')">
+                                <i class="bi bi-trash3"></i> Purge
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="empty-state">
+                        <i class="bi bi-check-circle"></i>
+                        <h4>No Security Alerts</h4>
+                        <p class="text-muted">No unauthorized access attempts detected</p>
+                        <span class="badge bg-success">System Secure</span>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if logs %}
+    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary">
+        <small><i class="bi bi-database-fill-lock me-1"></i>Showing {{ logs|length }} security records</small>
+        <small><i class="bi bi-clock-fill me-1"></i>Audit log generated: {{ now }}</small>
+    </div>
+    {% endif %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
