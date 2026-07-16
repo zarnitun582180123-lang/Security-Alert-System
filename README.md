@@ -1,46 +1,37 @@
-# Security Alert System (AI-Powered Face Recognition)
+# 🛡️ Security Alert System
 
-The Security Alert System is an advanced, real-time computer vision solution designed to upgrade traditional security protocols into smart, automated surveillance. Utilizing deep learning and facial recognition technologies, the system instantly identifies registered individuals, retrieves their records, and triggers automated real-time alarms upon detecting unauthorized or unknown persons.
-
-##  Key Features
-
-- **Real-Time Face Detection & Recognition:** High-accuracy monitoring capable of instantly distinguishing between registered personnel and strangers.
-- **Instant Intruder Alerts:** Triggers localized acoustic or system alarms immediately when an unknown face enters the camera stream.
-- **Automated Daily Reporting:** Generates a daily structural PDF report logging all detected unknown individuals for security auditing.
-- **Secure Data Storage:** Seamlessly stores and retrieves user profile details and logs historical security data securely.
-- **Efficiency Oriented:** Drastically reduces manual administrative identity verification checks, boosting operational safety for dynamic environments.
-
-## 🛠️ Tech Stack
-
-- **Core Language:** Python 3.x
-- **Computer Vision Framework:** OpenCV (Open Source Computer Vision Library)
-- **Deep Learning Architecture:** Pre-trained Face Recognition Models (Convolutional Neural Networks / Deep Learning Libraries)
-- **Reporting Engine:** ReportLab / FPDF (Python PDF generation tools)
-- **Database Backend:** SQLite / MySQL / Cloud Database Integration
-
-##  Application Areas
-
-This architecture is modular and highly adaptable for deployment in:
-- Corporate offices and restricted access rooms.
-- Educational institutions for automated campus safety.
-- Public event venues (stadiums, concert halls).
-- Residential complexes and smart homes.
-- High-security zones like airports and railway transit hubs.
+A lightweight, secure, and intuitive web-based **Security Alert & User Management System** built with **Python, Flask, and HTML/CSS**. This system provides an administrative dashboard to monitor security logs, manage user access, and track system alerts in real-time.
 
 ---
 
-##  Installation & Setup
+## ✨ Features
 
-Follow these operational guidelines to spin up the smart security environment locally.
+- **🛡️ Admin Dashboard**: Centralized panel to monitor active security status and manage system configurations.
+- **👥 User Management**: Seamlessly add, update, and manage system users with secure routing.
+- **📑 Real-time Security Logs**: Detailed tracking of access logs and security events for audit purposes.
+- **🔐 Secure Authentication**: Integrated login system to prevent unauthorized access to the admin dashboard.
+- **🎨 Responsive UI**: Modern, clean, and user-friendly web interface powered by custom templates.
 
-### Prerequisites
-- Python 3.9 or higher
-- A connected internal/external Web Camera
-- Necessary python framework dependencies
+---
 
-### Step-by-Step Guide
+## 🛠️ Tech Stack
 
-1. **Clone the Repository**
-   ```bash
-   git clone [https://github.com/Hlaingminhtet-hmh/Security-Alert-System.git](https://github.com/Hlaingminhtet-hmh/Security-Alert-System.git)
-   cd Security-Alert-System
+- **Backend:** Python, Flask
+- **Frontend:** HTML5, CSS3, Jinja2 Templates
+- **Scripting:** Native Python security and administration logics
+
+---
+
+## 📂 Project Structure
+
+```text
+Security-Alert-System/
+│
+├── admin_dashboard.py    # Main Flask application with administrative routing
+├── security.py           # Core security logic, scripting, and processing
+├── templates/            # Frontend HTML templates
+│   ├── index.html        # Main dashboard view
+│   ├── login.html        # Secure admin login page
+│   ├── logs.html         # Live security logs viewer
+│   └── update_user.html  # User information modification interface
+└── README.md             # Project documentation
